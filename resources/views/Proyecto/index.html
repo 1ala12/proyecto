@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Vida Gatuna | Inicio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Modal (igual que razas.html) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      animation: zoom 0.3s ease;
+    }
+    @keyframes zoom {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+  <!-- HEADER -->
+  <header class="flex justify-between items-center bg-amber-200 px-6 py-4 sombra sticky top-0 z-50">
+    <div class="flex items-center space-x-3">
+      <img src="https://cdn-icons-png.flaticon.com/256/6988/6988878.png" alt="Logo" class="w-12">
+      <h1 class="text-2xl font-bold text-amber-900">La Vida Gatuna</h1>
+    </div>
+    <nav>
+      <ul class="flex space-x-6 font-semibold">
+        <li><a href="index.html" class="text-amber-800 border-b-2 border-amber-800 pb-1 transition">Inicio</a></li>
+        <li><a href="productos.html" class="hover:text-amber-700 transition">Productos</a></li>
+        <li><a href="sobre-mi-gato.html" class="hover:text-amber-700 transition">Sobre mi gato</a></li>
+        <li><a href="razas.html" class="hover:text-amber-700 transition">Razas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-[75vh] flex items-center justify-center bg-cover bg-center" 
+    style="background-image: url('https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1600&q=80');">
+    <div class="bg-white bg-opacity-80 backdrop-blur-sm p-8 rounded-2xl text-center sombra max-w-lg">
+      <h2 class="text-4xl font-bold text-amber-800 mb-4">Bienvenido a <span class="text-amber-600">La Vida Gatuna</span></h2>
+      <p class="mb-6">Un rincón dedicado a los amantes de los gatos: consejos, productos y mucha ternura felina.</p>
+      <a href="productos.html" class="btn transition-all">Ver productos</a>
+    </div>
+  </section>
+
+  <!-- GALERÍA FELINA -->
+  <section class="py-12 px-6 text-center">
+    <h2 class="text-3xl font-bold text-amber-700 mb-8">Galería Felina</h2>
+
+    <div class="grid grid-cols-3 md:grid-cols-7 gap-4 auto-rows-[150px] md:auto-rows-[200px]">
+
+      <!-- Collage de 7 imágenes -->
+      <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=500&q=80" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer col-span-2 row-span-2 object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=500&q=80" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?auto=format&fit=crop&w=500&q=80" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1559235038-1b0fadf76f78?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=715" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=500&q=80" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer col-span-2 object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+      <img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGdhdG9zfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1602924097911-a78ca1af38c6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1133" 
+           class="rounded-xl sombra hover:scale-105 transition cursor-pointer col-span-2 object-cover w-full h-full"
+           onclick="expandImage(this.src)">
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Gato">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-amber-200 text-center py-5 mt-10 sombra">
+    <p class="font-medium text-amber-800">© 2025 La Vida Gatuna — Amor, cuidado y compañía</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    function expandImage(src) {
+      modal.style.display = 'flex';
+      modalImg.src = src;
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      modalImg.src = '';
+    }
+  </script>
+</body>
+</html>
+
+
